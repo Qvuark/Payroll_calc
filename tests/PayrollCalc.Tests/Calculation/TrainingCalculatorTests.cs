@@ -4,7 +4,7 @@ using PayrollCalc.Calculation.AvgSalary;
 namespace PayrollCalc.Tests.Calculation;
 
 /// <summary>
-/// Юніт-тести калькулятора курсів (КМУ №100). Еталону мами нема — перевіряємо формулу
+/// Юніт-тести калькулятора курсів (КМУ №100). Еталону нема — перевіряємо формулу
 /// та чутливість: знаменник у робочих днях, середня × дні відсутності.
 /// </summary>
 public class TrainingCalculatorTests

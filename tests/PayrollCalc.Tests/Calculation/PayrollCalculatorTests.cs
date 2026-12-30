@@ -209,7 +209,7 @@ public class PayrollCalculatorTests
     [Fact]
     public void Librarian_TenureHeadTextbooks_FromOklad()
     {
-        // Костенко r58 еталон: J=7356, V=J×30% (стаж 20+ → TenurePct 0.30), W=J×50%, X=J×8%
+        // Бібліотекар r58, еталон: J=7356, V=J×30% (стаж 20+ → TenurePct 0.30), W=J×50%, X=J×8%
         var pos = Specialist(oklad: 7356m) with { HasLibrarianTenure = true, IsLibraryHead = true, HasTextbooks = true, TenurePct = 0.30m };
         var result = new PayrollCalculator().Calculate(Input(21, 21, pos));
 
@@ -221,7 +221,7 @@ public class PayrollCalculatorTests
     [Fact]
     public void Medic_Tenure_ThirtyPercentOfOklad()
     {
-        // Суховіцька r57 еталон: J=6003, Y=J×30% (стаж 20+ → TenurePct 0.30)
+        // Медсестра r57, еталон: J=6003, Y=J×30% (стаж 20+ → TenurePct 0.30)
         var pos = Specialist(oklad: 6003m) with { HasMedicTenure = true, TenurePct = 0.30m };
         var result = new PayrollCalculator().Calculate(Input(23, 23, pos));
 
@@ -231,7 +231,7 @@ public class PayrollCalculatorTests
     [Fact]
     public void Guard_NightShift_TariffOver176()
     {
-        // Ковальов r75 еталон: =3782/176*122*40%
+        // Сторож r75, еталон: =3782/176*122*40%
         var pos = Mop(oklad: 3782m) with { NightHours = 122m };
         var result = new PayrollCalculator().Calculate(Input(22, 22, pos));
 
@@ -255,7 +255,7 @@ public class PayrollCalculatorTests
     [Fact]
     public void Guard_Hourly_OkladAndMinimumByHours()
     {
-        // Шамрай r76: погодинний сторож. J=3782/176×187, МЗП=8647/176×187, нічні=3782/176×126×40%.
+        // r76: погодинний сторож. J=3782/176×187, МЗП=8647/176×187, нічні=3782/176×126×40%.
         var pos = Mop(oklad: 3782m) with { IsHourly = true, WorkedHours = 187m, NightHours = 126m };
         var result = new PayrollCalculator().Calculate(Input(22, 22, pos));
 

@@ -16,7 +16,7 @@
 
 ## Стек
 
-ASP.NET Core 9 · EF Core 9 + Npgsql · PostgreSQL 16 · ClosedXML + ExcelDataReader · React 19 + Vite + TypeScript · Electron
+ASP.NET Core 9 · EF Core 8 + Npgsql · PostgreSQL 16 · ClosedXML + ExcelDataReader · React 19 + Vite + TypeScript · Electron
 
 ## Структура репозиторію
 
@@ -35,6 +35,26 @@ electron/                     Десктоп-обгортка + пакуванн
 ## Запуск для розробки
 
 Потрібні: .NET 9 SDK · Docker · Node 20+ і pnpm.
+
+Перед першим запуском потрібні два файли з налаштуваннями. Обидва є в `.gitignore`, тож пароль не потрапить у репозиторій.
+
+1. `.env`: з цими даними docker compose створить базу. Замість `CHANGE_ME` впишіть свій пароль.
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. `src/PayrollCalc.API/appsettings.Development.json`: з цим рядком API підключиться до тієї самої бази. Пароль має збігатися з паролем у `.env`.
+
+   ```json
+   {
+     "ConnectionStrings": {
+       "DefaultConnection": "Host=localhost;Port=5432;Database=payrollcalc;Username=payroll;Password=CHANGE_ME"
+     }
+   }
+   ```
+
+Далі запуск:
 
 ```bash
 docker compose up -d                      # PostgreSQL 16
@@ -61,7 +81,7 @@ dotnet test   # unit рушія + integration (Testcontainers підніме с�
 Інсталятор несе все з собою: self-contained API (.NET runtime всередині), embedded PostgreSQL і вікно Electron. Користувачу нічого ставити не треба — один exe.
 
 ```bash
-cd electron && ./build-win.sh   # → electron/release/PayrollCalc Setup 0.2.0.exe
+cd electron && ./build-win.sh   # → electron/release/PayrollCalc Setup <версія>.exe
 ```
 
 Скрипт сам: публікує API під win-x64 → качає portable PostgreSQL 16 (EDB binaries) і урізає зайве → збирає NSIS-інсталятор. Дані БД користувача живуть у `%APPDATA%/PayrollCalc/pgdata`, лог запуску — `%APPDATA%/PayrollCalc/startup.log`.

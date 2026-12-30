@@ -23,7 +23,7 @@ public class TimesheetParserTests
         dto.WorkedDays.Should().Be(20m);
         dto.ReplacementHours.Should().Be(5m);
         dto.NightHours.Should().Be(8m);
-        // row 1 = headers, row 2 = descriptions, row 3 = data (1-based для мами)
+        // row 1 = headers, row 2 = descriptions, row 3 = data (1-based для бухгалтера)
         dto.RowIndex.Should().Be(3);
     }
 

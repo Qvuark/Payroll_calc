@@ -17,7 +17,7 @@ public class AvgSalaryServiceTests
     [Fact]
     public void ApplySick_MapsCalculatorResultIntoEntity()
     {
-        // Еталон мами: 123236.58 / (365 − 11) = 348.13 середньоденна, стаж 8+ → 100%.
+        // Еталон: 123236.58 / (365 − 11) = 348.13 середньоденна, стаж 8+ → 100%.
         var e = new SickLeave
         {
             BaseAmount = 123236.58m,
@@ -61,7 +61,7 @@ public class AvgSalaryServiceTests
     [Fact]
     public void ApplyVacation_MapsAnnualEtalon()
     {
-        // Еталон директора: 272077.34 / 365 = 745.42; × 56 кал.днів = 41743.37.
+        // Еталон: 272077.34 / 365 = 745.42; × 56 кал.днів = 41743.37.
         var e = new Vacation
         {
             VacationType = VacationType.Annual,

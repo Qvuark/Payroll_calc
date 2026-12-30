@@ -44,7 +44,7 @@ public class Employee
     public bool IsHonored { get; set; }
     /// <summary>
     /// Абсолютна сума надбавки за звання "Заслужений" (не %).
-    /// Мама зберігає у тарифікації фіксовану суму, бо база не завжди = оклад.
+    /// Бухгалтер зберігає у тарифікації фіксовану суму, бо база не завжди = оклад.
     /// Застосовується тільки для Class 1 і Class 2. Null якщо IsHonored=false.
     /// </summary>
     public decimal? HonoredAmount { get; set; }

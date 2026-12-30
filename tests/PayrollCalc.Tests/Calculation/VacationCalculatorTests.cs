@@ -5,14 +5,14 @@ namespace PayrollCalc.Tests.Calculation;
 
 /// <summary>
 /// Юніт-тести калькулятора відпускних (КМУ №100). Головний — середньоденна на еталоні
-/// мами (директор 745.42). Та сама формула обслуговує компенсацію при звільненні.
+/// бухгалтера (745.42). Та сама формула обслуговує компенсацію при звільненні.
 /// </summary>
 public class VacationCalculatorTests
 {
     [Fact]
-    public void Calc_MomReference_AverageDailyRoundsTo74542()
+    public void Calc_Reference_AverageDailyRoundsTo74542()
     {
-        // Еталон мами: директор, 272077.34 / 365 = 745.42
+        // Еталон: 272077.34 / 365 = 745.42
         var result = VacationCalculator.Calc(baseAmount: 272077.34m, baseDays: 365, calendarDays: 56);
 
         Math.Round(result.AverageDaily, 2, MidpointRounding.AwayFromZero).Should().Be(745.42m);

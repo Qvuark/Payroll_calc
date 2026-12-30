@@ -55,7 +55,7 @@ public class EmployeePosition
     /// </summary>
     public bool HasUnfavorable { get; set; }
     /// <summary>
-    /// Надбавка за складність/напруженість. Раньше була HasComplexityBonus bool на Employee. Мама: 5-50%, decimal, по
+    /// Надбавка за складність/напруженість. Раньше була HasComplexityBonus bool на Employee. За словами бухгалтера: 5-50%, decimal, по
     /// наказу, на конкретну ставку. Уехала с Employee на EmployeePosition (приказ на ставку, не на человека). Доступна для
     /// всіх класів в теорії.
     /// </summary>

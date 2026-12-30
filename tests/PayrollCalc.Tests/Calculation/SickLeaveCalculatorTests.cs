@@ -5,14 +5,14 @@ namespace PayrollCalc.Tests.Calculation;
 
 /// <summary>
 /// Юніт-тести калькулятора лікарняних (КМУ №1266). Головний — середньоденна на еталоні
-/// мами (348.13). Решта — пороги страхового стажу та поділ днів школа/ФСС на синтетиці.
+/// бухгалтера (348.13). Решта — пороги страхового стажу та поділ днів школа/ФСС на синтетиці.
 /// </summary>
 public class SickLeaveCalculatorTests
 {
     [Fact]
-    public void Calc_MomReference_AverageDailyRoundsTo34813()
+    public void Calc_Reference_AverageDailyRoundsTo34813()
     {
-        // Еталон мами: 123236.58 / (365 − 11) = 348.13
+        // Еталон: 123236.58 / (365 − 11) = 348.13
         var result = SickLeaveCalculator.Calc(baseAmount: 123236.58m, excludedDays: 11, daysTotal: 10, paymentPct: 1.00m);
 
         Math.Round(result.AverageDaily, 2, MidpointRounding.AwayFromZero).Should().Be(348.13m);

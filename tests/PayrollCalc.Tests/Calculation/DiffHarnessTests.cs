@@ -6,7 +6,7 @@ using PayrollCalc.Core.Entities.Enums;
 namespace PayrollCalc.Tests.Calculation;
 
 /// <summary>
-/// Diff-харнес: будуємо вхід архетипів із реальної відомості `для клода.xlsx` (березень 2026)
+/// Diff-харнес: будуємо вхід архетипів з контрольної відомості (березень 2026, імена вигадані)
 /// і звіряємо результат рушія з її клітинками. Інструмент розробки — показує що збігається й що
 /// лишилось (хвіст S/U/AW/AY). Не частина програми.
 /// </summary>
@@ -22,7 +22,7 @@ public class DiffHarnessTests
     [Fact]
     public void Medic_r57_GrossMatchesEtalon()
     {
-        // Суховіцька: спеціаліст, оклад 6003, вислуга мед 30% (стаж 20+; пороги як у вчителів),
+        // Медсестра: спеціаліст, оклад 6003, вислуга мед 30% (стаж 20+; пороги як у вчителів),
         // доплата до МЗП. Вся вислуга у Y — основна M не платиться. Еталон BC=8647.
         var pos = Spec(6003m) with { HasMedicTenure = true, TenurePct = 0.30m };
         var result = Calc(pos);
@@ -35,7 +35,7 @@ public class DiffHarnessTests
     [Fact]
     public void Librarian_r58_GrossMatchesEtalon()
     {
-        // Костенко: бібліотекар, оклад 7356. V=30% (стаж 20+), W=50%, X=8%.
+        // Бібліотекар, оклад 7356. V=30% (стаж 20+), W=50%, X=8%.
         // Вся вислуга у V — основна M не платиться. Еталон BC=13829.28.
         var pos = Spec(7356m) with { HasLibrarianTenure = true, IsLibraryHead = true, HasTextbooks = true, TenurePct = 0.30m };
         var result = Calc(pos);
@@ -49,7 +49,7 @@ public class DiffHarnessTests
     [Fact]
     public void Guard_r76_GrossMatchesEtalon()
     {
-        // Шамрай: сторож погодинний, тариф 3782, 187 год, 126 нічних. Еталон BC=10270.46.
+        // Сторож погодинний, тариф 3782, 187 год, 126 нічних. Еталон BC=10270.46.
         var pos = Mop(3782m) with { IsHourly = true, WorkedHours = 187m, NightHours = 126m };
         var result = Calc(pos);
 
@@ -57,9 +57,9 @@ public class DiffHarnessTests
     }
 
     [Fact]
-    public void Skyrda_r3_FullGrossMatchesEtalon()
+    public void Director_r3_FullGrossMatchesEtalon()
     {
-        // Скирда: директор(J)+вчитель(N). Весь рядок збігається з еталоном:
+        // Директор(J)+вчитель(N). Весь рядок збігається з еталоном:
         // ядро + зошити + інклюзив (адмін flat) + заміни (авто-ставка) + 2600.
         // AY = основна ставка директора 2600 (повна, без годин) + вчитель 2600/18×9 = 1300; разом 3900.
         var director = new PositionCalcInput
@@ -92,9 +92,9 @@ public class DiffHarnessTests
     }
 
     [Fact]
-    public void Vdovchenko_r4_InclusiveMatchesEtalon()
+    public void Teacher_r4_InclusiveMatchesEtalon()
     {
-        // Вдовченко r4: вчитель, неповний місяць 17/22, інклюзив G=3.5.
+        // r4: вчитель, неповний місяць 17/22, інклюзив G=3.5.
         // U = (8397+1749+звання15%)×20%/18×3.5 /22×17 = 391.1178.
         var teacher = new PositionCalcInput
         {
@@ -103,7 +103,7 @@ public class DiffHarnessTests
         };
         var result = new PayrollCalculator().Calculate(new CalcInput
         {
-            EmployeeId = 1, FullName = "Вдовченко", Year = 2026, Month = 3,
+            EmployeeId = 1, FullName = "Тестенко", Year = 2026, Month = 3,
             NormDays = 22, WorkedDays = 17, Positions = [teacher], Manual = new ManualAdjustments(), Params = Params,
         });
 
@@ -113,7 +113,7 @@ public class DiffHarnessTests
     [Fact]
     public void Pkr_r20_BlockMatchesEtalon()
     {
-        // Сухенко: ПКР AF=6836/18*2, AG=×40%, AH=(AF+AG)×30%, AI=(AF+AG)×20%.
+        // ПКР: AF=6836/18*2, AG=×40%, AH=(AF+AG)×30%, AI=(AF+AG)×20%.
         var pos = Teacher() with
         {
             ExtendedActivity = new ExtendedActivityInput
@@ -133,7 +133,7 @@ public class DiffHarnessTests
     [Fact]
     public void Gpd_r27_BlockMatchesEtalon()
     {
-        // Троцюк: ГПД AE=8397/4, AG=×40%, AH=(AE+AG)×30%, AI=(AE+AG)×20%.
+        // ГПД: AE=8397/4, AG=×40%, AH=(AE+AG)×30%, AI=(AE+AG)×20%.
         var pos = Teacher() with
         {
             ExtendedActivity = new ExtendedActivityInput
@@ -167,7 +167,7 @@ public class DiffHarnessTests
             NormDays = 22, WorkedDays = 22, Positions = positions, Manual = manual, Params = Params,
         });
 
-    // Сумуємо по імені: у багатоставкового (Скирда) одна надбавка може бути на кожній ставці.
+    // Сумуємо по імені: у багатоставкового одна надбавка може бути на кожній ставці.
     private static decimal Component(CalcResult r, string name) => r.Earnings.Where(e => e.Name == name).Sum(e => e.Amount);
 
     private static PositionCalcInput Spec(decimal oklad) => new()

@@ -24,7 +24,7 @@ public class VedomostExporterTests
     [Fact]
     public void Build_DirectorPlusTeacher_SplitsJnAndSumsSharedColumns()
     {
-        // Скирда: директор (J-гілка) + вчитель (N-гілка), обидва з престижністю → колонка R = сума.
+        // Директор (J-гілка) + вчитель (N-гілка), обидва з престижністю → колонка R = сума.
         var director = new PositionCalcInput
         {
             WorkerClass = WorkerClass.AdminPedagogical, PositionName = "Директор",
@@ -112,7 +112,7 @@ public class VedomostExporterTests
     private static CalcResult Calc(params PositionCalcInput[] positions)
         => new PayrollCalculator().Calculate(new CalcInput
         {
-            EmployeeId = 1, FullName = "Скирда Г. Ф.", Year = 2026, Month = 3,
+            EmployeeId = 1, FullName = "Тестенко Т. Т.", Year = 2026, Month = 3,
             NormDays = 22, WorkedDays = 22, Positions = positions,
             Manual = new ManualAdjustments(), Params = Params,
         });

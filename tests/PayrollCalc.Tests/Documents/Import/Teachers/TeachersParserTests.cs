@@ -25,7 +25,7 @@ public class TeachersParserTests
         dto.Position.Should().Be("Вчитель");
         dto.Stavki.Should().Be(1.0m);
         dto.TariffGrade.Should().Be(12);
-        // RowIndex = 3, бо row 1 = headers, row 2 = descriptions, row 3 = data (1-based для мами)
+        // RowIndex = 3, бо row 1 = headers, row 2 = descriptions, row 3 = data (1-based для бухгалтера)
         dto.RowIndex.Should().Be(3);
     }
     // ─── Mandatory missing → error + DTO не побудований ───

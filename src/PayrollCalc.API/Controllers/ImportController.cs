@@ -96,7 +96,7 @@ public class ImportController(
 
     /// <summary>
     /// Віддає порожній xlsx-шаблон staff: bold-заголовки (англ., ключі парсера) + рядок укр.описів для бухгалтера.
-    /// Мама заповнює і завантажує назад через POST /api/import/staff.
+    /// Бухгалтер заповнює і завантажує назад через POST /api/import/staff.
     /// </summary>
     /// <returns>200 + xlsx attachment (staff_template.xlsx).</returns>
     [HttpGet("templates/staff")]
@@ -127,7 +127,7 @@ public class ImportController(
 
     /// <summary>
     /// Віддає pre-filled timesheet-шаблон на (year, month): рядок на кожного активного працівника
-    /// з №/ІПН/таб/ПІБ/посадою. Мама вписує числа (відпрацьовано/заміна/нічні) і вантажить назад.
+    /// з №/ІПН/таб/ПІБ/посадою. Бухгалтер вписує числа (відпрацьовано/заміна/нічні) і вантажить назад.
     /// </summary>
     /// <param name="year">Рік періоду.</param>
     /// <param name="month">Місяць періоду (1..12).</param>

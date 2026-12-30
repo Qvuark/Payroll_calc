@@ -23,8 +23,8 @@ public class PayslipExporterTests
     [Fact]
     public void Build_TwoEmployees_RendersSideBySide()
     {
-        var teacher = Teacher("Вдовченко Т. В.", "2334902602");
-        var spec = Spec("Костенко Л. П.", "1112223334");
+        var teacher = Teacher("Тестенко Т. Т.", "1111111111");
+        var spec = Spec("Зразкова З. З.", "1112223334");
 
         using var wb = Load(new PayslipExporter().Build([teacher, spec], 2026, 3));
         var ws = wb.Worksheet("розрахунковий лист");
@@ -32,9 +32,9 @@ public class PayslipExporterTests
         // Ліва платіжка в B, права в F, в одному ряду.
         ws.Cell("B1").GetString().Should().Contain("Розрахунковий лист");
         ws.Cell("F1").GetString().Should().Contain("Розрахунковий лист");
-        ws.Cell("B2").GetString().Should().Be("Вдовченко Т. В.");
-        ws.Cell("F2").GetString().Should().Be("Костенко Л. П.");
-        ws.Cell("B3").GetString().Should().Contain("2334902602");
+        ws.Cell("B2").GetString().Should().Be("Тестенко Т. Т.");
+        ws.Cell("F2").GetString().Should().Be("Зразкова З. З.");
+        ws.Cell("B3").GetString().Should().Contain("1111111111");
 
         // Секції є з обох боків.
         UsedStrings(ws, "B").Should().Contain("Нараховано").And.Contain("Сума до видачі");
